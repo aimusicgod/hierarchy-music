@@ -25,9 +25,10 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     setPlaying(true);
   };
   useEffect(() => { if (!current) return; setFailed(false); setPos(0); audio.current!.play().catch((e: Error) => { if (e.name === "NotAllowedError") setPlaying(false); else if (e.name !== "AbortError") setFailed(true); }); }, [current]);
-  useEffect(() => { // Starting a video pauses the music.
-    const f = (e: Event) => { if (e.target instanceof HTMLVideoElement) audio.current?.pause(); };
-    document.addEventListener("play", f, true); return () => document.removeEventListener("play", f, true);
+  useEffect(() => { // A video with sound pauses the music. A silent one does not.
+    const f = (e: Event) => { const v = e.target; if (v instanceof HTMLVideoElement && !v.muted && !v.paused) audio.current?.pause(); };
+    document.addEventListener("play", f, true); document.addEventListener("volumechange", f, true);
+    return () => { document.removeEventListener("play", f, true); document.removeEventListener("volumechange", f, true); };
   }, []);
   useEffect(() => {
     if (!current || !("mediaSession" in navigator)) return;

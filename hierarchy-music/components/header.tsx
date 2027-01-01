@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bookmark, LayoutGrid, Menu, Music2, Play, Tv, X } from "lucide-react";
+import { Lockup } from "./brand";
 import { mediaNav, primaryNav } from "@/lib/site";
 
 const icons = { Videos: Play, TV: Tv, Discover: LayoutGrid, Songs: Music2, Library: Bookmark };
@@ -29,10 +30,7 @@ export function Header({ demo }: { demo: boolean }) {
       <header className="header">
         <div className="wrap header-row">
           <Link href="/" className="logo" aria-label="Hierarchy Music, home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/badge-192.webp" width={44} height={44} alt="" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/wordmark.webp" width={150} height={29} alt="" />
+            <Lockup />
           </Link>
           <nav aria-label="Main" className="main-nav" id="main-nav" data-open={open}>
             {primaryNav.map(([label, href]) => {

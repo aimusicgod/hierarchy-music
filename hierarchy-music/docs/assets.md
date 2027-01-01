@@ -2,7 +2,9 @@
 
 | Files | Source | Status |
 | --- | --- | --- |
-| `public/brand/*`, `app/icon.png`, `app/apple-icon.png`, H mark in `components/brand.tsx` | Cut from official artwork already in this repository and in the design reference. Not redrawn | Official. Replace with the original vector files when supplied |
+| `public/brand/icon-*.svg` | Unmodified files from the official brand kit | Official |
+| `public/brand/{wordmark,share,icon}*`, `app/icon.png`, `app/apple-icon.png`, `components/brand.tsx` | Cropped, resized or transcribed from the brand kit. The header places the icon beside the lettering as the brand board shows | Official. The kit has vector files for the icon only, so the lettering is an image |
+| `public/ident/*` | Official Hierarchy Music idents, supplied in the company's Higgsfield library (wide and vertical, dark). Compressed, otherwise unchanged | Approved for the public homepage by Vernica Serjilus on 2027-01-01, who confirmed the footage and music are cleared |
 | `public/images/*` | Previous website | Untouched, no longer used by these pages |
 | `public/demo/{stage,booth,train,rooftop,loadout,console}*.webp` | Generated with Higgsfield on 2027-01-01. No people, text or logos in the prompts | Demonstration only. Not approved for production |
 | `public/demo/*.mp4` | Slow camera moves made with ffmpeg from the stills above | Demonstration only |

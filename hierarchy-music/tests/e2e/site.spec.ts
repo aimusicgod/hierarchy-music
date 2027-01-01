@@ -134,3 +134,23 @@ test("every page reflows at 320 pixels, the width of a 400 percent zoom", async 
   await page.setViewportSize({ width: 320, height: 640 });
   for (const path of pages) { await page.goto(path); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0); }
 });
+
+test("the ident plays silently, rests on the logo, and can be paused, replayed and heard", async ({ page, isMobile }) => {
+  await page.goto("/"); const v = page.locator(".ident video");
+  await expect(v).toHaveAttribute("src", isMobile ? "/ident/vertical.mp4" : "/ident/wide.mp4");
+  await expect.poll(() => v.evaluate((x: HTMLVideoElement) => x.currentTime)).toBeGreaterThan(0.3); await expect(v).toHaveJSProperty("muted", true);
+  await page.getByRole("button", { name: "Pause the ident" }).click(); await expect(v).toHaveJSProperty("paused", true);
+  await page.getByRole("button", { name: "Turn ident sound on" }).click(); await expect(v).toHaveJSProperty("muted", false); await expect(v).toHaveJSProperty("paused", false);
+  await v.evaluate((x: HTMLVideoElement) => { x.currentTime = x.duration - 0.2; }); await expect(v).toHaveJSProperty("ended", true);
+  await expect(page.getByRole("button", { name: "Play the ident" })).toBeVisible();
+});
+test("the ident does not start by itself when reduced motion is on", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/"); await page.waitForTimeout(1200);
+  await expect(page.locator(".ident video")).toHaveJSProperty("paused", true);
+});
+test("visiting the homepage does not stop the music", async ({ page }) => {
+  await page.goto("/songs"); await page.getByRole("button", { name: /Play Second Verse/ }).click(); const a = page.locator("audio");
+  await expect.poll(() => a.evaluate((x: HTMLAudioElement) => x.currentTime)).toBeGreaterThan(0.2);
+  await page.getByRole("link", { name: "Hierarchy Music, home" }).click(); await expect(page.locator(".ident video")).toBeVisible(); await page.waitForTimeout(800);
+  await expect(a).toHaveJSProperty("paused", false);
+});

@@ -5,7 +5,7 @@ for (const path of ["/", "/videos", "/tv", "/discover", "/songs", "/library", "/
   test(`${path} shows no demonstration content in production`, async ({ page }) => {
     await page.goto(path); await expect(page.locator("h1").first()).toBeVisible();
     expect(await page.content()).not.toMatch(invented); expect(await page.content()).not.toContain("/demo/");
-    await expect(page.locator(".demo-bar, .now-tag, video, audio")).toHaveCount(0);
+    await expect(page.locator(".demo-bar, .now-tag, .player, audio")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
   });
