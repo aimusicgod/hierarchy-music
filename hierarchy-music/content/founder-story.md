@@ -111,6 +111,8 @@ Vernica’s childhood was also shaped by the experience of being a first-generat
 
 She has two older sisters.
 
+@ small sisters.webp 464 671 Three young girls in white dresses with white bows in their hair, standing in front of a white lattice with ivy | Vernica and her two older sisters.
+
 She and her mother and father were discovering a new world together.
 
 Her parents were navigating a new country, unfamiliar customs and a different culture, while their daughter was learning how to understand her place within it.

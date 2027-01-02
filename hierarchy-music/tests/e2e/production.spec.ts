@@ -10,7 +10,7 @@ test("production is indexable and lists its pages", async ({ request }) => {
   expect(await (await request.get("/robots.txt")).text()).toContain("sitemap.xml"); expect(await (await request.get("/sitemap.xml")).text()).toContain("/request-invite");
 });
 test("the founder page shows the whole story with its photos", async ({ page }) => {
-  await page.goto("/founder"); await expect(page.locator(".chapter")).toHaveCount(9); await expect(page.locator("main img[src^='/founder/']")).toHaveCount(6); await expect(page.getByText("Professional profile")).toBeVisible();
+  await page.goto("/founder"); await expect(page.locator(".chapter")).toHaveCount(9); await expect(page.locator("main img[src^='/founder/']")).toHaveCount(7); await expect(page.getByText("Professional profile")).toBeVisible();
 });
 test("every page in the sitemap loads", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text(), paths = [...xml.matchAll(/<loc>https:\/\/[^/<]+([^<]*)/g)].map((m) => m[1] || "/"); expect(paths.length).toBe(11);
