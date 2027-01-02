@@ -109,6 +109,8 @@ She only knew how grateful she was to experience it.
 
 Vernica’s childhood was also shaped by the experience of being a first-generation American.
 
+She has two older sisters.
+
 She and her mother and father were discovering a new world together.
 
 Her parents were navigating a new country, unfamiliar customs and a different culture, while their daughter was learning how to understand her place within it.
