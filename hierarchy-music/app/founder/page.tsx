@@ -7,7 +7,7 @@ import { getStory, type Photo } from "@/lib/story";
 const title = "Vernica Serjilus | Founder & CEO of Hierarchy Music", description = "Discover the personal journey of Vernica Serjilus, the artist and entrepreneur whose childhood experiences and commitment to artistic integrity inspired Hierarchy Music.";
 export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: "/founder" }, openGraph: { type: "profile", title, description, images: ["/brand/share.png"] } };
 
-const Picture = ({ p }: { p: Photo }) => <figure className={`photo ${p.place}`}>
+const Picture = ({ p }: { p: Photo }) => <figure className={`photo ${p.place}`} style={p.place === "small" && p.width < 620 ? { maxWidth: p.width } : undefined}>
   {/* eslint-disable-next-line @next/next/no-img-element */}
   <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" />{p.caption && <figcaption>{p.caption}</figcaption>}</figure>;
 
