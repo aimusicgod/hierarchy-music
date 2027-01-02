@@ -1,0 +1,14 @@
+node_modules
+.next
+next-env.d.ts
+.env*
+!.env.example
+test-results
+playwright-report
+*.tsbuildinfo
+
+.next-preview
+.next-prod
+test-results
+playwright-report
+content/*.private.md
