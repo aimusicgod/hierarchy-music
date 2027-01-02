@@ -25,7 +25,7 @@ test("security headers are present", async ({ request }) => {
   const h = (await request.get("/")).headers(); for (const k of ["content-security-policy", "strict-transport-security", "x-content-type-options", "referrer-policy"]) expect(h[k], k).toBeTruthy(); expect(h["x-powered-by"]).toBeUndefined();
 });
 test("the front page has no featured video and the two business pages keep to their purpose", async ({ page }) => {
-  await page.goto("/"); await expect(page.getByText("DRTY DIANA")).toHaveCount(0);
+  for (const p of ["/", "/discover/vernica-serjilus"]) { await page.goto(p); await expect(page.getByText("DRTY DIANA")).toHaveCount(0); }
   await page.goto("/our-business"); await expect(page.locator("h1")).toHaveText("An Integrated Entertainment Ecosystem."); await expect(page.getByText(/in development|operating today/i)).toHaveCount(0);
   await page.goto("/services"); await expect(page.locator("h1")).toHaveText("Beyond the Music."); await expect(page.locator(".services dt")).toHaveCount(12); await expect(page.getByText(/in development|operating today/i)).toHaveCount(0);
 });

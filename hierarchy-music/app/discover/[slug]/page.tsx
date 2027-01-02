@@ -14,8 +14,5 @@ export default async function Page({ params }: Props) {
   return <div className="wrap page profile-page"><div className="profile-top">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={a.portrait} alt={a.portraitAlt} width={1600} height={2000} />
-    <div><h1>{a.name}</h1><p>{a.summary}</p>{a.genre && <p className="muted">{a.genre}</p>}<div className="actions">{a.links.map((l) => <a key={l.href} className="button" href={l.href} rel="noopener">{l.label}</a>)}{a.slug === "vernica-serjilus" && <Link className="button ghost" href="/founder">Our Founder’s Story</Link>}</div></div></div>
-    {a.video && <section><h2>{a.video.title}</h2><figure>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={a.video.still} alt={a.video.stillAlt} width={1600} height={900} loading="lazy" /><figcaption className="muted">From the music video. The full video will be shown when the channel starts and its permissions are complete.</figcaption></figure></section>}</div>;
+    <div><h1>{a.name}</h1><p>{a.summary}</p>{a.genre && <p className="muted">{a.genre}</p>}<div className="actions">{a.links.map((l) => <a key={l.href} className="button" href={l.href} rel="noopener">{l.label}</a>)}{a.slug === "vernica-serjilus" && <Link className="button ghost" href="/founder">Our Founder’s Story</Link>}</div></div></div></div>;
 }
