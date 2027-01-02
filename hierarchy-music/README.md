@@ -1,6 +1,6 @@
 # Hierarchy Music website
 
-The public website hierarchymusic.ai: front page, Watch and Discover (prelaunch), About, Our Founder, Our Business, Services, Partnerships, Request an Invite, Contact, Terms and Privacy. Next.js App Router, React, TypeScript, plain CSS, hosted on Vercel.
+The public website hierarchymusic.ai: front page, Watch and Discover (prelaunch), About, Our Founder, Our Business, Services, Partnerships, Request an Invite, Contact, Terms and Privacy. Next.js App Router, React, TypeScript, plain CSS, hosted on Vercel. Every merge into `main` updates the live site.
 
     npm ci
     cp .env.example .env.local
